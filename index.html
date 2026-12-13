@@ -1,0 +1,667 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Julex Digital Solutions | Creative Digital Agency</title>
+
+<meta name="description" content="Julex Digital Solutions creates modern websites, graphic designs and digital experiences for businesses.">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #080808;
+    --panel: #121212;
+    --gold: #d6ad60;
+    --light-gold: #f3d99e;
+    --white: #ffffff;
+    --muted: #aaa;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+/* NAVIGATION */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,8,8,.96);
+    border-bottom: 1px solid #29231a;
+}
+
+.navbar {
+    min-height: 76px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--gold);
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: white;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+.nav-links a {
+    color: #ddd;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+.nav-contact {
+    padding: 11px 19px;
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+    color: var(--gold) !important;
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    color: white;
+    border: none;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 640px;
+    display: flex;
+    align-items: center;
+    background:
+      radial-gradient(ellipse at 80% 45%, #4a351c55, transparent 42%),
+      linear-gradient(120deg, #080808, #15110b);
+    padding: 90px 0;
+}
+
+.hero-content {
+    max-width: 760px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 76px);
+    line-height: 1.12;
+    margin-bottom: 24px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero p {
+    max-width: 590px;
+    color: #bbb;
+    font-size: 17px;
+    margin-bottom: 34px;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 25px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: #111;
+}
+
+.btn-gold:hover {
+    background: var(--light-gold);
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    border: 1px solid #8b7146;
+    color: var(--gold);
+}
+
+.btn-outline:hover {
+    background: #251d10;
+}
+
+/* SECTION */
+
+section {
+    padding: 85px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.section-heading small {
+    color: var(--gold);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-size: 12px;
+}
+
+.section-heading h2 {
+    font-size: clamp(30px, 5vw, 43px);
+    margin-top: 10px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    margin-top: 10px;
+}
+
+/* ABOUT */
+
+.about {
+    background: #101010;
+}
+
+.about-content {
+    max-width: 780px;
+    margin: auto;
+    text-align: center;
+}
+
+.about-content p {
+    color: #bbb;
+    margin: 18px 0;
+}
+
+/* SERVICES */
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.service-card {
+    padding: 30px;
+    background: var(--panel);
+    border: 1px solid #29231a;
+    border-radius: 8px;
+    transition: .3s;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--gold);
+}
+
+.service-icon {
+    font-size: 32px;
+    margin-bottom: 18px;
+}
+
+.service-card h3 {
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    color: #aaa;
+    font-size: 14px;
+}
+
+/* PROJECTS */
+
+.projects {
+    background: #101010;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.project-card {
+    background: #171717;
+    border: 1px solid #30291e;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--gold);
+}
+
+.project-preview {
+    height: 190px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.academy {
+    background: linear-gradient(135deg, #101d29, #274052);
+    color: #e4c98f;
+}
+
+.bite {
+    background: linear-gradient(135deg, #32170e, #8b4622);
+    color: #ffe0a8;
+}
+
+.graphic {
+    background: linear-gradient(135deg, #161616, #46351e);
+    color: #e7c477;
+}
+
+.project-info {
+    padding: 22px;
+}
+
+.project-info h3 {
+    color: var(--gold);
+    margin-bottom: 8px;
+}
+
+.project-info p {
+    color: #aaa;
+    font-size: 14px;
+}
+
+/* CTA */
+
+.cta {
+    text-align: center;
+    background:
+      radial-gradient(ellipse at center, #382b16, #080808 70%);
+}
+
+.cta h2 {
+    font-size: clamp(30px, 5vw, 43px);
+    margin-bottom: 15px;
+}
+
+.cta p {
+    color: #bbb;
+    margin-bottom: 27px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #050505;
+    border-top: 1px solid #29231a;
+    padding: 30px 0;
+    text-align: center;
+}
+
+footer .logo {
+    margin-bottom: 10px;
+}
+
+footer p {
+    color: #888;
+    font-size: 13px;
+}
+
+/* MOBILE */
+
+@media (max-width: 800px) {
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        background: #101010;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 15px 5%;
+        border-bottom: 1px solid #30291e;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 13px 0;
+    }
+
+    .nav-contact {
+        text-align: center;
+        margin-top: 8px;
+    }
+
+    .services-grid,
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 560px;
+    }
+
+    section {
+        padding: 65px 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container navbar">
+
+        <a href="index.html" class="logo">
+            JULEX<span>.</span>
+        </a>
+
+        <button class="menu-btn" onclick="toggleMenu()" aria-label="Open navigation">
+            ☰
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="portfolio.html">Portfolio</a>
+            <a href="contact.html" class="nav-contact">Contact Us</a>
+        </nav>
+
+    </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<div class="hero">
+    <div class="container">
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                Welcome to Julex Digital Solutions
+            </div>
+
+            <h1>
+                We Build Digital
+                <span>Experiences</span>
+                That Stand Out.
+            </h1>
+
+            <p>
+                We help businesses and individuals build a strong
+                digital presence through creative website designs,
+                graphic design and modern digital solutions.
+            </p>
+
+            <div class="buttons">
+                <a href="portfolio.html" class="btn btn-gold">
+                    Explore Our Work
+                </a>
+
+                <a href="contact.html" class="btn btn-outline">
+                    Work With Us
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- ABOUT -->
+
+<section class="about">
+    <div class="container">
+        <div class="about-content">
+
+            <div class="section-heading">
+                <small>Who We Are</small>
+                <h2>Creativity Meets Technology</h2>
+            </div>
+
+            <p>
+                Julex Digital Solutions is a creative digital brand
+                focused on helping businesses and individuals present
+                themselves professionally online.
+            </p>
+
+            <p>
+                Our goal is to turn ideas into attractive digital
+                experiences through thoughtful design and creativity.
+            </p>
+
+            <a href="about.html" class="btn btn-outline">
+                Learn More About Us
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+
+<section>
+    <div class="container">
+
+        <div class="section-heading">
+            <small>What We Do</small>
+            <h2>Our Services</h2>
+            <p>Creative solutions to help your brand grow.</p>
+        </div>
+
+        <div class="services-grid">
+
+            <div class="service-card">
+                <div class="service-icon">✦</div>
+                <h3>Website Design</h3>
+                <p>
+                    Modern and attractive website designs
+                    that give your business a professional
+                    online presence.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">◈</div>
+                <h3>Graphic Design</h3>
+                <p>
+                    Creative visual designs for brands,
+                    promotions, businesses and social media.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">✧</div>
+                <h3>Digital Branding</h3>
+                <p>
+                    Professional visual identity and
+                    creative ideas that help your brand
+                    stand out.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section class="projects">
+    <div class="container">
+
+        <div class="section-heading">
+            <small>Our Creative Work</small>
+            <h2>Featured Projects</h2>
+            <p>Explore some of our website design concepts.</p>
+        </div>
+
+        <div class="projects-grid">
+
+            <div class="project-card">
+                <div class="project-preview academy">
+                    JULEX ACADEMY
+                </div>
+                <div class="project-info">
+                    <h3>Julex Academy</h3>
+                    <p>
+                        An educational and event website
+                        design concept.
+                    </p>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-preview bite">
+                    JULEX BITE
+                </div>
+                <div class="project-info">
+                    <h3>Julex Bite</h3>
+                    <p>
+                        A restaurant website design
+                        concept.
+                    </p>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-preview graphic">
+                    JULEX GRAPHICS
+                </div>
+                <div class="project-info">
+                    <h3>Julex Graphic Designer</h3>
+                    <p>
+                        A creative graphic design
+                        portfolio concept.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <div style="text-align:center; margin-top:35px;">
+            <a href="portfolio.html" class="btn btn-gold">
+                View All Projects
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- CALL TO ACTION -->
+
+<section class="cta">
+    <div class="container">
+
+        <h2>Have a Project in Mind?</h2>
+
+        <p>
+            Let's bring your ideas to life with creative
+            digital solutions.
+        </p>
+
+        <a href="contact.html" class="btn btn-gold">
+            Get In Touch
+        </a>
+
+    </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="container">
+
+        <div class="logo">JULEX<span>.</span></div>
+
+        <p>
+            © 2026 Julex Digital Solutions.
+            All rights reserved.
+        </p>
+
+        <p>Designed with creativity and purpose.</p>
+
+    </div>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>
