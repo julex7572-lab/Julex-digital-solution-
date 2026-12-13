@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | Julex Digital Solutions</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#080808;color:white;font-family:Arial,sans-serif;line-height:1.7}
+a{text-decoration:none;color:inherit}
+header{background:#101010;border-bottom:1px solid #302719;padding:20px 5%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold;color:#d6ad60}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{font-size:14px;color:#ddd}
+nav a:hover{color:#d6ad60}
+.hero{text-align:center;padding:100px 20px;background:radial-gradient(ellipse at center,#49351d,#080808 70%)}
+.hero small{color:#d6ad60;letter-spacing:3px}
+h1{font-size:clamp(38px,7vw,65px);margin:15px 0}
+h1 span{color:#d6ad60}
+.container{width:90%;max-width:1050px;margin:auto}
+section{padding:75px 0}
+.intro{text-align:center;max-width:650px;margin:auto}
+.intro p{color:#aaa}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:45px}
+.box{background:#141414;border:1px solid #382e20;padding:30px;border-radius:9px}
+.box h2{color:#d6ad60;margin-bottom:18px}
+.box p{color:#aaa;margin-bottom:15px}
+.contact-link{display:block;color:#d6ad60;padding:13px 0;border-bottom:1px solid #302719}
+.contact-link:hover{color:white}
+form{display:flex;flex-direction:column;gap:15px}
+input,textarea{width:100%;background:#090909;border:1px solid #42351f;padding:14px;color:white;border-radius:5px;font:inherit}
+input:focus,textarea:focus{outline:1px solid #d6ad60}
+textarea{min-height:130px;resize:vertical}
+button{background:#d6ad60;color:#111;border:0;padding:15px;border-radius:5px;font-weight:bold;font-size:15px;cursor:pointer}
+button:hover{background:#f3d99e}
+footer{text-align:center;padding:30px;background:#050505;color:#888;font-size:13px}
+@media(max-width:700px){
+header{flex-direction:column;align-items:flex-start;gap:15px}
+.contact-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a class="logo" href="index.html">JULEX.</a>
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="services.html">Services</a>
+<a href="portfolio.html">Portfolio</a>
+<a href="contact.html">Contact</a>
+</nav>
+</header>
+
+<div class="hero">
+<small>LET'S CONNECT</small>
+<h1>Contact <span>Us</span></h1>
+<p>We would love to hear about your next project.</p>
+</div>
+
+<section>
+<div class="container">
+
+<div class="intro">
+<h2 style="color:#d6ad60;font-size:30px">Let's Talk About Your Ideas</h2>
+<p>
+Looking for website design, graphic design or
+creative digital services? Send us a message.
+</p>
+</div>
+
+<div class="contact-grid">
+
+<div class="box">
+<h2>Get In Touch</h2>
+<p>Contact Julex Digital Solutions through our channels.</p>
+
+<a class="contact-link" id="whatsappLink" href="#" target="_blank">
+WhatsApp: Chat With Us
+</a>
+
+<a class="contact-link" href="mailto:YOUR_EMAIL_HERE">
+Email: YOUR_EMAIL_HERE
+</a>
+
+<p style="margin-top:20px">
+We welcome enquiries about projects,
+collaborations and creative services.
+</p>
+</div>
+
+<div class="box">
+<h2>Send An Enquiry</h2>
+
+<form id="contactForm">
+<input type="text" id="name" placeholder="Your Name" required>
+<input type="email" id="email" placeholder="Your Email" required>
+<input type="text" id="subject" placeholder="Project or Service" required>
+<textarea id="message" placeholder="Tell us about your project..." required></textarea>
+<button type="submit">Send Enquiry on WhatsApp</button>
+</form>
+
+</div>
+</div>
+</div>
+</section>
+
+<footer>
+<p>© 2026 Julex Digital Solutions. All rights reserved.</p>
+</footer>
+
+<script>
+// Replace with your business WhatsApp number.
+// Use international format without + or spaces.
+const whatsappNumber = "234XXXXXXXXXX";
+
+document.getElementById("whatsappLink").href =
+"https://wa.me/" + whatsappNumber;
+
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const subject = document.getElementById("subject").value;
+    const message = document.getElementById("message").value;
+
+    const text =
+`Hello Julex Digital Solutions!
+
+Name: ${name}
+Email: ${email}
+Project: ${subject}
+
+Message: ${message}`;
+
+    window.open(
+        "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(text),
+        "_blank"
+    );
+});
+</script>
+
+</body>
+</html>
