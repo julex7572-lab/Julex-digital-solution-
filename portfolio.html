@@ -7,6 +7,8 @@
 
 <title>Our Portfolio | Julex Digital Solutions</title>
 
+<meta name="description" content="Explore website design and creative concept projects by Julex Digital Solutions.">
+
 <style>
 * {
     margin: 0;
@@ -14,11 +16,23 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     background: #080808;
-    color: white;
-    font-family: Arial, sans-serif;
-    line-height: 1.7;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+:root {
+    --gold: #d4af37;
+    --gold-light: #f5d778;
+    --dark: #080808;
+    --panel: #121212;
+    --muted: #aaa;
 }
 
 a {
@@ -27,200 +41,266 @@ a {
 }
 
 header {
-    background: #101010;
-    border-bottom: 1px solid #302719;
-    padding: 20px 5%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.logo {
-    font-size: 23px;
-    font-weight: bold;
-    color: #d6ad60;
+    width: 100%;
+    background: rgba(8,8,8,0.97);
+    border-bottom: 1px solid rgba(212,175,55,0.25);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
 nav {
+    max-width: 1150px;
+    margin: auto;
+    padding: 20px;
     display: flex;
-    gap: 20px;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: var(--gold);
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
     flex-wrap: wrap;
 }
 
-nav a {
-    font-size: 14px;
+.nav-links a {
     color: #ddd;
+    font-size: 14px;
+    transition: 0.3s;
 }
 
-nav a:hover {
-    color: #d6ad60;
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--gold);
 }
 
 .hero {
+    min-height: 330px;
+    padding: 85px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     text-align: center;
-    padding: 100px 20px;
-    background: radial-gradient(
-        ellipse at center,
-        #49351d,
-        #080808 70%
-    );
+    background:
+        radial-gradient(circle at center, #29200d 0%, #111 40%, #080808 75%);
 }
 
-.hero small {
-    color: #d6ad60;
-    letter-spacing: 3px;
+.hero-content {
+    max-width: 750px;
 }
 
-h1 {
-    font-size: clamp(38px, 7vw, 65px);
-    margin: 15px 0;
+.hero h1 {
+    font-size: clamp(35px, 7vw, 58px);
+    margin-bottom: 15px;
 }
 
-h1 span {
-    color: #d6ad60;
+.hero h1 span {
+    color: var(--gold);
 }
 
-.container {
-    width: 90%;
-    max-width: 1100px;
+.hero p {
+    color: #bbb;
+    font-size: 16px;
+}
+
+.gold-line {
+    width: 75px;
+    height: 3px;
+    background: var(--gold);
+    margin: 22px auto;
+}
+
+.section {
+    max-width: 1150px;
     margin: auto;
+    padding: 65px 20px;
 }
 
-section {
-    padding: 75px 0;
-}
-
-.intro {
+.section-heading {
     text-align: center;
-    max-width: 700px;
-    margin: auto;
+    margin-bottom: 40px;
 }
 
-.intro p {
-    color: #aaa;
+.section-heading h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.section-heading h2 span {
+    color: var(--gold);
+}
+
+.section-heading p {
+    color: var(--muted);
 }
 
 .projects {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 28px;
-    margin-top: 45px;
 }
 
-.project {
-    background: #151515;
-    border: 1px solid #382e20;
-    border-radius: 9px;
+.project-card {
+    background: var(--panel);
+    border: 1px solid #292929;
+    border-radius: 12px;
     overflow: hidden;
-    transition: .3s;
+    transition: 0.3s;
 }
 
-.project:hover {
-    transform: translateY(-6px);
-    border-color: #d6ad60;
+.project-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--gold);
+    box-shadow: 0 10px 30px rgba(212,175,55,0.09);
 }
 
-.preview {
+.project-image {
     width: 100%;
-    height: 350px;
+    height: 260px;
+    background: #171717;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     overflow: hidden;
-    background: #191919;
 }
 
-.preview img {
+.project-image img {
     width: 100%;
     height: 100%;
     object-fit: contain;
     display: block;
-    transition: .4s;
 }
 
-.project:hover .preview img {
-    transform: scale(1.03);
+.project-info {
+    padding: 23px;
 }
 
-.info {
-    padding: 25px;
+.project-info h3 {
+    color: var(--gold);
+    font-size: 21px;
+    margin-bottom: 10px;
 }
 
-.info h2 {
-    color: #d6ad60;
-    font-size: 23px;
-    margin-bottom: 8px;
-}
-
-.info p {
-    color: #aaa;
+.project-info p {
+    color: #bbb;
     font-size: 14px;
+    margin-bottom: 18px;
 }
 
-.tag {
+.project-tag {
     display: inline-block;
-    color: #d6ad60;
-    border: 1px solid #6d5734;
-    padding: 5px 12px;
+    padding: 6px 12px;
+    border: 1px solid rgba(212,175,55,0.5);
     border-radius: 20px;
+    color: var(--gold-light);
     font-size: 11px;
-    margin-top: 15px;
+    letter-spacing: 0.5px;
 }
 
-.note {
+.about-work {
+    background: #101010;
     text-align: center;
-    color: #888;
-    font-size: 13px;
-    margin-top: 35px;
+    padding: 55px 20px;
+}
+
+.about-work h2 {
+    font-size: 29px;
+    margin-bottom: 15px;
+}
+
+.about-work h2 span {
+    color: var(--gold);
+}
+
+.about-work p {
+    max-width: 700px;
+    margin: auto;
+    color: #bbb;
 }
 
 .cta {
+    padding: 65px 20px;
     text-align: center;
-    background: #14110c;
+    background: linear-gradient(135deg, #17130a, #080808);
 }
 
 .cta h2 {
-    color: #d6ad60;
-    font-size: 32px;
+    font-size: 30px;
+    margin-bottom: 12px;
 }
 
 .cta p {
-    color: #aaa;
-    margin-top: 10px;
+    color: #bbb;
+    margin-bottom: 25px;
 }
 
 .btn {
     display: inline-block;
-    background: #d6ad60;
-    color: #111;
-    padding: 13px 25px;
-    border-radius: 4px;
+    background: var(--gold);
+    color: #080808;
+    padding: 13px 27px;
+    border-radius: 5px;
     font-weight: bold;
-    margin-top: 20px;
+    transition: 0.3s;
 }
 
 .btn:hover {
-    background: #f3d99e;
+    background: var(--gold-light);
+    transform: translateY(-2px);
 }
 
 footer {
-    text-align: center;
-    padding: 30px;
     background: #050505;
+    border-top: 1px solid #292929;
+    padding: 28px 20px;
+    text-align: center;
+}
+
+footer h3 {
+    color: var(--gold);
+    margin-bottom: 8px;
+}
+
+footer p {
     color: #888;
     font-size: 13px;
 }
 
-@media(max-width: 700px) {
-    header {
-        flex-direction: column;
-        align-items: flex-start;
+@media(max-width: 600px) {
+    nav {
+        justify-content: center;
+    }
+
+    .nav-links {
+        justify-content: center;
         gap: 15px;
     }
 
-    .projects {
-        grid-template-columns: 1fr;
+    .hero {
+        padding: 65px 18px;
     }
 
-    .preview {
-        height: 380px;
+    .section {
+        padding: 45px 16px;
+    }
+
+    .project-image {
+        height: 230px;
+    }
+
+    .section-heading h2 {
+        font-size: 27px;
     }
 }
 </style>
@@ -229,140 +309,143 @@ footer {
 <body>
 
 <header>
-    <a class="logo" href="index.html">JULEX.</a>
-
     <nav>
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="services.html">Services</a>
-        <a href="portfolio.html">Portfolio</a>
-        <a href="contact.html">Contact</a>
+        <a href="index.html" class="logo">JULEX.</a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="portfolio.html" class="active">Portfolio</a>
+            <a href="contact.html">Contact</a>
+        </div>
     </nav>
 </header>
 
-<div class="hero">
-    <small>OUR CREATIVE WORK</small>
-    <h1>Our <span>Portfolio</span></h1>
-    <p>Ideas transformed into creative digital concepts.</p>
-</div>
+<section class="hero">
+    <div class="hero-content">
+        <h1>Our <span>Portfolio</span></h1>
 
-<section>
-<div class="container">
-
-    <div class="intro">
-        <h2 style="color:#d6ad60;font-size:30px">
-            Featured Projects
-        </h2>
+        <div class="gold-line"></div>
 
         <p>
-            Explore our creative website design concepts.
-            Each project represents our passion for design,
-            presentation and creativity.
+            A showcase of creative ideas, digital experiences
+            and website design concepts from Julex Digital Solutions.
         </p>
+    </div>
+</section>
+
+<section class="section">
+
+    <div class="section-heading">
+        <h2>Our Creative <span>Projects</span></h2>
+        <p>Explore some of our design concepts and creative work.</p>
     </div>
 
     <div class="projects">
 
-        <!-- JULEX ACADEMY -->
-
-        <div class="project">
-            <div class="preview">
+        <!-- PROJECT 1 -->
+        <div class="project-card">
+            <div class="project-image">
                 <img
                     src="academy.jpg"
-                    alt="Julex Academy website design"
+                    alt="Julex Academy website design concept"
                     loading="lazy"
                 >
             </div>
 
-            <div class="info">
-                <h2>Julex Academy</h2>
+            <div class="project-info">
+                <h3>Julex Academy</h3>
 
                 <p>
-                    An educational and event website concept
-                    designed to present learning opportunities
-                    and events professionally.
+                    An educational website design concept created
+                    to present learning opportunities in a clean
+                    and engaging digital environment.
                 </p>
 
-                <span class="tag">WEBSITE DESIGN</span>
+                <span class="project-tag">EDUCATION WEBSITE CONCEPT</span>
             </div>
         </div>
 
-        <!-- JULEX BITE -->
-
-        <div class="project">
-            <div class="preview">
+        <!-- PROJECT 2 -->
+        <div class="project-card">
+            <div class="project-image">
                 <img
                     src="bite.jpg"
-                    alt="Julex Bite restaurant website design"
+                    alt="Julex Bite website design concept"
                     loading="lazy"
                 >
             </div>
 
-            <div class="info">
-                <h2>Julex Bite</h2>
+            <div class="project-info">
+                <h3>Julex Bite</h3>
 
                 <p>
-                    A restaurant website concept designed
-                    to showcase food, restaurant information
-                    and customer experiences.
+                    A food and restaurant website design concept
+                    focused on presenting food products with
+                    an attractive and modern layout.
                 </p>
 
-                <span class="tag">RESTAURANT DESIGN</span>
+                <span class="project-tag">FOOD WEBSITE CONCEPT</span>
             </div>
         </div>
 
-        <!-- JULEX GRAPHIC DESIGNER -->
-
-        <div class="project">
-            <div class="preview">
+        <!-- PROJECT 3 -->
+        <div class="project-card">
+            <div class="project-image">
                 <img
-                    src="graphic-designer.jpg"
-                    alt="Julex Graphic Designer portfolio design"
+                    src="graphic-designer-3.jpg"
+                    alt="Julex Graphic Designer website design concept"
                     loading="lazy"
                 >
             </div>
 
-            <div class="info">
-                <h2>Julex Graphic Designer</h2>
+            <div class="project-info">
+                <h3>Julex Graphic Designer</h3>
 
                 <p>
-                    A creative portfolio concept designed
-                    to present graphic design services
-                    and creative work.
+                    A creative portfolio website design concept
+                    designed to showcase graphic design services,
+                    creativity and visual projects.
                 </p>
 
-                <span class="tag">CREATIVE PORTFOLIO</span>
+                <span class="project-tag">CREATIVE PORTFOLIO CONCEPT</span>
             </div>
         </div>
 
     </div>
+</section>
 
-    <p class="note">
-        These are independent design concepts created
-        for the Julex Digital Solutions portfolio.
+<section class="about-work">
+    <h2>Creativity Meets <span>Technology</span></h2>
+
+    <p>
+        At Julex Digital Solutions, we believe every idea deserves
+        a strong digital presence. We focus on creative design,
+        modern presentation and meaningful digital experiences.
     </p>
-
-</div>
 </section>
 
 <section class="cta">
-    <div class="container">
+    <h2>Have a Project in Mind?</h2>
 
-        <h2>Let's Create Your Next Project</h2>
+    <p>
+        Let's turn your idea into a professional digital experience.
+    </p>
 
-        <p>
-            Have an idea? Let's work together to bring it to life.
-        </p>
-
-        <a href="contact.html" class="btn">
-            Start a Project
-        </a>
-
-    </div>
+    <a href="contact.html" class="btn">Contact Us</a>
 </section>
 
 <footer>
-    <p>© 2026 Julex Digital Solutions. All rights reserved.</p>
+    <h3>Julex Digital Solutions</h3>
+
+    <p>
+        Creative Design. Digital Innovation. Professional Solutions.
+    </p>
+
+    <p style="margin-top:12px;">
+        &copy; 2026 Julex Digital Solutions. All Rights Reserved.
+    </p>
 </footer>
 
 </body>
